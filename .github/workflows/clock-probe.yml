@@ -1,0 +1,25 @@
+name: Clock probe
+
+# This public repository exists for one reason: to find a clock that actually
+# fires. GitHub's scheduled workflows in a PRIVATE repository are unreliable -
+# the timer is often never registered, and when it is, the run can arrive
+# hours late or not at all.
+#
+# This workflow does nothing but write the time it ran. Watching its run list
+# tells us whether the scheduler is alive, and how late it is.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Say hello
+        run: echo "The schedule is alive at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
